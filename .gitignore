@@ -1,0 +1,66 @@
+# Java & Maven
+target/
+app/target/
+*.class
+*.jar
+*.war
+*.ear
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+.m2/
+
+# Generated Sample Data
+sample-data/*.log
+sample-data/*.csv
+sample-data/access.log
+
+# Expected Hadoop/Docker Local Data Mounts (if used)
+hadoop-data/
+namenode-data/
+datanode-data/
+historyserver-data/
+logs/
+*.out
+
+# Eclipse / STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Environment Variables ###
+.env
+.env.*
+!.env.example
+
+### Local Tooling ###
+.codex

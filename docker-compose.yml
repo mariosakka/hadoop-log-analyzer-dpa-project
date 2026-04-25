@@ -1,0 +1,114 @@
+services:
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: namenode
+    hostname: namenode
+    env_file:
+      - .env
+    environment:
+      - CLUSTER_NAME=${CLUSTER_NAME}
+    ports:
+      - "9870:9870"
+      - "8020:8020"
+    volumes:
+      - namenode_data:/hadoop/dfs/name
+      - ./app/target:/opt/hadoop-mapreduce-app
+    networks:
+      - hadoop-net
+    healthcheck:
+      test: ["CMD", "bash", "-lc", "hdfs dfs -ls / >/dev/null 2>&1"]
+      interval: 20s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+
+  datanode1:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode1
+    hostname: datanode1
+    env_file:
+      - .env
+    environment:
+      - SERVICE_PRECONDITION=namenode:9870
+    volumes:
+      - datanode1_data:/hadoop/dfs/data
+    networks:
+      - hadoop-net
+
+  datanode2:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode2
+    hostname: datanode2
+    env_file:
+      - .env
+    environment:
+      - SERVICE_PRECONDITION=namenode:9870
+    volumes:
+      - datanode2_data:/hadoop/dfs/data
+    networks:
+      - hadoop-net
+
+  resourcemanager:
+    image: bde2020/hadoop-resourcemanager:2.0.0-hadoop3.2.1-java8
+    container_name: resourcemanager
+    hostname: resourcemanager
+    env_file:
+      - .env
+    environment:
+      - SERVICE_PRECONDITION=namenode:8020 namenode:9870 datanode1:9864 datanode2:9864
+    ports:
+      - "8088:8088"
+    restart: on-failure
+    networks:
+      - hadoop-net
+
+  nodemanager1:
+    image: bde2020/hadoop-nodemanager:2.0.0-hadoop3.2.1-java8
+    container_name: nodemanager1
+    hostname: nodemanager1
+    env_file:
+      - .env
+    environment:
+      - SERVICE_PRECONDITION=namenode:8020 namenode:9870 resourcemanager:8088
+    restart: on-failure
+    networks:
+      - hadoop-net
+
+  nodemanager2:
+    image: bde2020/hadoop-nodemanager:2.0.0-hadoop3.2.1-java8
+    container_name: nodemanager2
+    hostname: nodemanager2
+    env_file:
+      - .env
+    environment:
+      - SERVICE_PRECONDITION=namenode:8020 namenode:9870 resourcemanager:8088
+    restart: on-failure
+    networks:
+      - hadoop-net
+
+  historyserver:
+    image: bde2020/hadoop-historyserver:2.0.0-hadoop3.2.1-java8
+    container_name: historyserver
+    hostname: historyserver
+    env_file:
+      - .env
+    environment:
+      - SERVICE_PRECONDITION=namenode:8020 namenode:9870 resourcemanager:8088
+    volumes:
+      - historyserver_data:/hadoop/yarn/timeline
+    ports:
+      - "8188:8188"
+      - "19888:19888"
+    restart: on-failure
+    networks:
+      - hadoop-net
+
+volumes:
+  namenode_data:
+  datanode1_data:
+  datanode2_data:
+  historyserver_data:
+
+networks:
+  hadoop-net:
+    driver: bridge
