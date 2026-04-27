@@ -19,6 +19,7 @@ buildNumber.properties
 # Generated Sample Data
 sample-data/*.log
 sample-data/*.csv
+sample-data/*.tmp
 sample-data/access.log
 
 # Expected Hadoop/Docker Local Data Mounts (if used)
@@ -64,3 +65,4 @@ logs/
 
 ### Local Tooling ###
 .codex
+docs/
