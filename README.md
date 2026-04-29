@@ -88,6 +88,39 @@ make run
 make results
 ```
 
+### Mini Web App (Spring Boot + Thymeleaf)
+The `app` module now also includes a mini web interface for local log analysis.
+
+Run it:
+```bash
+make web
+```
+
+Run web app + Hadoop containers together:
+```bash
+make web-with-hadoop
+```
+
+Open:
+```text
+http://localhost:9090
+```
+
+In the page, upload a `.log` file, pick mode (`url`, `ip`, `status`, `hour`), and click **Analyze**.
+Default upload limit is `512MB` (configured in `app/src/main/resources/application.properties`).
+The UI displays the top `20` rows per analysis to keep rendering responsive on large datasets.
+
+Build web artifact only from root:
+```bash
+make web-build
+```
+
+Script equivalents:
+```bash
+./scripts/web-run.sh
+./scripts/web-build.sh
+```
+
 ## 10. Example Input
 ```text
 127.0.0.1 - - [25/Apr/2026:14:12:01 +0300] "GET /login HTTP/1.1" 200 1234

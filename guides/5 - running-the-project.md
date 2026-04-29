@@ -27,6 +27,8 @@ Analogy: Like `package.json` scripts in Node.js — `npm run build` is to `packa
 | `make up` | Starts all 6 Docker containers in detached (background) mode. |
 | `make down` | Stops and removes all containers, discarding any HDFS data stored inside them. |
 | `make build` | Compiles the Java source code using Maven and produces the application JAR file. |
+| `make web-build` | Builds the Spring Boot web application artifact from the repository root. |
+| `make web` | Starts the Spring Boot + Thymeleaf mini web app from the repository root on `http://localhost:9090`. |
 | `make generate-logs` | Runs `scripts/generate-logs.sh` to create a synthetic Apache-format access log at `sample-data/access.log`. |
 | `make upload` | Runs `scripts/upload-input.sh` to copy the local log file into the HDFS distributed filesystem on the cluster. |
 | `make run` | Runs `scripts/run-analysis.sh` to submit four MapReduce jobs (one per analysis mode) to the cluster. |
@@ -79,6 +81,22 @@ mvn -f app/pom.xml clean package
 
 Maven compiles all Java source files, runs any tests, and packages the output into a single JAR at `app/target/hadoop-log-analyzer-1.0.0.jar`. This is the file that gets submitted to Hadoop later.
 
+### `make web-build`
+
+```bash
+make web-build
+```
+
+This runs `scripts/web-build.sh`, which builds the Spring Boot mini web app artifact from the repository root.
+
+### `make web`
+
+```bash
+make web
+```
+
+This runs `scripts/web-run.sh`, which starts the Spring Boot + Thymeleaf web app from the repository root on `http://localhost:9090`.
+
 ### `make generate-logs`
 
 ```bash
@@ -87,7 +105,7 @@ make generate-logs
 
 This runs `scripts/generate-logs.sh`, which generates a synthetic Apache Combined Log Format access log and writes it to `sample-data/access.log` on your local machine.
 
-By default it generates **100,000 log lines** (configurable via the `LOG_LINES` environment variable or by passing a count as the first argument to the script directly).
+By default it generates **3,262,000 log lines** (configurable via the `LOG_LINES` environment variable or by passing a count as the first argument to the script directly).
 
 Each line is constructed by randomly selecting:
 - An HTTP method from `GET`, `POST`, `PUT`, `DELETE`

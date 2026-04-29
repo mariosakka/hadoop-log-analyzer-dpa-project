@@ -1,0 +1,75 @@
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f2f4f7;
+    color: #111827;
+}
+
+.page {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 16px 24px;
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+.lead {
+    margin-top: 0;
+    color: #4b5563;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 16px 0;
+}
+
+form {
+    display: grid;
+    gap: 10px;
+}
+
+input,
+select,
+button {
+    font-size: 14px;
+    padding: 9px 10px;
+}
+
+button {
+    width: fit-content;
+    border: 1px solid #111827;
+    border-radius: 8px;
+    background: #111827;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.error {
+    color: #991b1b;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+@media (max-width: 640px) {
+    .page {
+        margin-top: 20px;
+    }
+}

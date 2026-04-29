@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Analyzer</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page">
+    <h1>Mini Log Analyzer</h1>
+    <p class="lead">Upload an Apache or Nginx access log and choose what you want to count.</p>
+
+    <section class="card">
+        <form method="post" action="/analyze" enctype="multipart/form-data">
+            <label for="mode">Analysis mode</label>
+            <select id="mode" name="mode">
+                <option th:each="mode : ${modes}"
+                        th:value="${mode}"
+                        th:text="${mode}"
+                        th:selected="${mode == selectedMode}">
+                </option>
+            </select>
+
+            <label for="file">Log file</label>
+            <input id="file" type="file" name="file" accept=".log,.txt" required>
+
+            <button type="submit">Analyze</button>
+        </form>
+    </section>
+
+    <section th:if="${error}" class="card error" th:text="${error}"></section>
+
+    <section th:if="${result}" class="card">
+        <h2>Result</h2>
+        <p>
+            Mode: <strong th:text="${result.mode}"></strong>
+            |
+            Total lines: <strong th:text="${result.totalLines}"></strong>
+            |
+            Parsed lines: <strong th:text="${result.parsedLines}"></strong>
+            |
+            Skipped lines: <strong th:text="${result.skippedLines}"></strong>
+        </p>
+        <p>
+            Showing top <strong th:text="${result.resultLimit}"></strong> of
+            <strong th:text="${result.totalDistinctKeys}"></strong> distinct keys.
+        </p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Key</th>
+                <th>Count</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(result.rows)}">
+                <td colspan="2">No matching rows found.</td>
+            </tr>
+            <tr th:each="row : ${result.rows}">
+                <td th:text="${row.key}"></td>
+                <td th:text="${row.count}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>
